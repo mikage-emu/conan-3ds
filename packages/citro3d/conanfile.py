@@ -31,7 +31,9 @@ class Conan(ConanFile):
     def source(self):
         strip_root = Version(self.version) >= Version('1.6.0')
         get(self, **self.conan_data["sources"][self.version], strip_root=strip_root)
-        patch(self, patch_file=os.path.join(self.export_sources_folder, 'add_c3d_unbindprogram.patch'))
+        if Version(self.version) >= Version('1.5.0'):
+            # Patch does not apply to old versions
+            patch(self, patch_file=os.path.join(self.export_sources_folder, 'add_c3d_unbindprogram.patch'))
 
         # Backport fix for https://github.com/devkitPro/libctru/issues/530
         if Version(self.version) < Version('1.7.1'):
