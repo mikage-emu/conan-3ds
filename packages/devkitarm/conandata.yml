@@ -104,6 +104,15 @@ sources_x86_64_Windows:
     url: "https://wii.leseratte10.de/devkitPro/devkitARM/r62%20%282023-08-04%29/devkitARM-r62-1-windows_x86_64.pkg.tar.zst"
     sha256: "fd92e4d7a4717c6f273cd6fb8604c450cd2b2630c71a6d7eda1649d168e7e395"
 sources_armv8_Linux:
+  "55":
+    url: "https://wii.leseratte10.de/devkitPro/devkitARM/r55%20%282020-07-25%29/devkitARM-r55-1-linux_aarch64.pkg.tar.xz"
+    sha256: "1e85fc5b45ac4a8e54eb474ae094e70978569ade86d651428dae6c24aa67a3aa"
+  "57":
+    url: "https://wii.leseratte10.de/devkitPro/devkitARM/r57%20%282022-01-02%29/devkitARM-r57-8-linux_aarch64.pkg.tar.xz"
+    sha256: "d4f8cd0edcb0320dce654320bfebd2472d5f0cae28296739073ae34292226a4c"
+  "58":
+    url: "https://wii.leseratte10.de/devkitPro/devkitARM/r58%20%282022-05-31%29/devkitARM-r58-2-linux_aarch64.pkg.tar.xz"
+    sha256: "977804cab9b880ad585ad71856ce61958040ae93a789ff8af34c3ee188af93ca"
   "59":
     url: "https://wii.leseratte10.de/devkitPro/devkitARM/r59%20%282022-11-14%29/devkitARM-r59-2-linux_aarch64.pkg.tar.xz"
     sha256: "0b22d7c1d31b0b39d778a3e457af6801469b8d00bbf5d6dcba7c2058cae96bde"
