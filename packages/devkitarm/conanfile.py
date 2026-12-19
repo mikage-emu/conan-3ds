@@ -121,8 +121,6 @@ class Conan(ConanFile):
         else:
             self.conf_info.define("tools.cmake.cmaketoolchain:user_toolchain", [os.path.join(self.package_folder, "DevkitArm3DS.cmake")])
 
-        self.conf_info.define("user.devkitarm.version", self.version)
-
         toolchain_path = os.path.join(self.package_folder, "devkitARM")
 
         bindir = os.path.join(toolchain_path, "bin")
