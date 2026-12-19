@@ -3,12 +3,8 @@ from conan.api.model import ListPattern
 from conan.api.output import ConanOutput
 from conan.cli.command import conan_command
 
-try:
-    from conan.errors import ConanException
-except ImportError:
-    from conans.errors import ConanException
-
-from conans.model.package_ref import PkgReference
+from conan.errors import ConanException
+from conan.api.model import PkgReference
 
 import argparse
 import subprocess
@@ -33,7 +29,7 @@ def run_3ds(conan_api: ConanAPI, parser, *args):
         package_ref = package_ref + "/*"
 
     pattern = package_ref + ":*"
-    recipes = conan_api.list.select(ListPattern(pattern)).recipes
+    recipes = conan_api.list.select(ListPattern(pattern)).serialize()
     if not recipes and not args["from"]:
         raise ConanException("Could not find a package named '%s'. Try using --from" % package_name)
     elif not recipes:

@@ -1,4 +1,5 @@
-from conan.api.conan_api import ConanAPI
+from conan.api.conan_api import ConanAPI, ListAPI
+from conan.api.model import ListPattern, RecipeReference
 from conan.cli.command import conan_command
 from conan.api.output import ConanOutput
 
@@ -45,7 +46,8 @@ def install_3ds(conan_api: ConanAPI, parser, *args):
     if not '/' in package_ref:
         package_ref = package_ref + "/*"
 
-    recipes = conan_api.search.recipes(package_ref)
+    pkg_list = conan_api.list.select(ListPattern(package_ref, rrev=None))
+    recipes = sorted(RecipeReference.loads(ref) for ref in pkg_list.serialize())
     if len(recipes) == 0:
         raise ConanException("No packages named %s found" % args["package-name"])
     package_ref = recipes[0]
@@ -65,6 +67,7 @@ def install_3ds(conan_api: ConanAPI, parser, *args):
         ConanOutput().error("Install of %s failed" % package_ref);
         return
 
-    # TODO: Double check this is prints the correct folder
-    rev = next(iter(conan_api.list.packages_configurations(conan_api.list.latest_recipe_revision(package_ref))))
-    print("Success: Installed %s to %s" % (package_ref, conan_api.cache.package_path(rev)))
+    pkg_list = conan_api.list.select(ListPattern("%s:*" % package_ref))
+    _, packages = next(iter(pkg_list.items()))
+    pref = next(iter(packages))
+    print("Success: Installed %s to %s" % (package_ref, conan_api.cache.package_path(pref)))
