@@ -50,7 +50,7 @@ def install_3ds(conan_api: ConanAPI, parser, *args):
     recipes = sorted(RecipeReference.loads(ref) for ref in pkg_list.serialize())
     if len(recipes) == 0:
         raise ConanException("No packages named %s found" % args["package-name"])
-    package_ref = recipes[0]
+    package_ref = recipes[-1]
 
     ConanOutput().status("Candidates: %s" % recipes)
     ConanOutput().highlight("Selecting latest: %s" % package_ref)
