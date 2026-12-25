@@ -15,7 +15,7 @@ class Conan(ConanFile):
     exports_sources = ["CMakeLists.txt"]
     generators = ["CMakeToolchain", "CMakeDeps"]
 
-    requires = ["freetype/2.13.2", "imagemagick/7.1.1-22"]
+    requires = ["freetype/2.13.2", "imagemagick/7.1.2.35"]
 
     def source(self):
         get(self, **self.conan_data["sources"][self.version])

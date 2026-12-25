@@ -19,7 +19,7 @@ add_executable(tex3ds
     "${SOURCE_SUBFOLDER}/tex3ds.cpp")
 target_compile_features(tex3ds PRIVATE cxx_std_11)
 target_include_directories(tex3ds PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/source_subfolder/include)
-target_link_libraries(tex3ds PRIVATE ImageMagick::Magick++ ImageMagick::MagickCore)
+target_link_libraries(tex3ds PRIVATE imagemagick::Magick++ imagemagick::MagickCore)
 
 add_executable(mkbcfnt
     "${SOURCE_SUBFOLDER}/bcfnt.cpp"
@@ -30,7 +30,7 @@ add_executable(mkbcfnt
     "${SOURCE_SUBFOLDER}/threadPool.cpp")
 target_compile_features(mkbcfnt PRIVATE cxx_std_11)
 target_include_directories(mkbcfnt PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/source_subfolder/include)
-target_link_libraries(mkbcfnt PRIVATE ImageMagick::Magick++ ImageMagick::MagickCore)
+target_link_libraries(mkbcfnt PRIVATE imagemagick::Magick++ imagemagick::MagickCore)
 target_link_libraries(mkbcfnt PRIVATE Freetype::Freetype)
 
 install(TARGETS tex3ds mkbcfnt RUNTIME DESTINATION bin)
