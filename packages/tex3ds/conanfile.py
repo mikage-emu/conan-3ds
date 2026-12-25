@@ -31,6 +31,7 @@ class Conan(ConanFile):
         self.options["imagemagick"].with_openexr = False
         self.options["imagemagick"].with_openjp2 = False
         self.options["imagemagick"].with_pango = False
+        self.options["imagemagick"].with_tiff = False
         self.options["imagemagick"].with_webp = False
         self.options["imagemagick"].with_xml2 = False
 
