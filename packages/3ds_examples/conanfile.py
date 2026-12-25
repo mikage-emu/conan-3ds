@@ -55,8 +55,8 @@ class Conan(ConanFile):
             # New modplug-decoding example requires libmodplug, which in turn requires zlib
             self.requires("libmodplug/[>=0.8.9.0]")
             self.requires("zlib/[>=1.3]")
-            # New box2d example
-            self.requires("box2d/[>=2.3.1]")
+            # New box2d example; box2d >=3.0 does not feature-test for NEON and hence would need -DBOX2D_DISABLE_SIMD
+            self.requires("box2d/[>=2.3.1 <3.0.0]")
 
     def build_requirements(self):
         if self.version == "20150818-2c57809":
